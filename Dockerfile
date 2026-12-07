@@ -12,6 +12,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application
 COPY app/ ./app/
 
+# Run as an unprivileged numeric user (port 8080 does not need root)
+RUN groupadd --system --gid 10001 app \
+    && useradd --system --uid 10001 --gid 10001 --no-create-home app
+USER 10001:10001
+
 EXPOSE 8080
 
 ENV FLASK_APP=app.main \
