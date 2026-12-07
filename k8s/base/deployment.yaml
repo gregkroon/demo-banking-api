@@ -20,6 +20,8 @@ spec:
       containers:
         - name: demo-banking-api
           image: {{.Values.image}}
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - containerPort: 8080
           resources:
